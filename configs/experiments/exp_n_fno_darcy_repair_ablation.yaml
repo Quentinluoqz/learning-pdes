@@ -1,0 +1,92 @@
+# Planned leave-one-change-out ablation for the repaired Darcy FNO protocol.
+#
+# The completed exp_m result changes several factors at once and proves that
+# the collapse is gone, but cannot identify a single cause. This 33-run grid
+# compares the full repaired protocol, the historical default, and nine
+# variants that each revert exactly one repaired factor. No result should be
+# claimed until every block has three completed seeds and a positive ledger.
+name: exp_n_fno_darcy_repair_ablation
+description: "Darcy FNO repair attribution with validation-selected checkpoints"
+
+inherits:
+  data: data/darcy_2d.yaml
+  training: training/validated.yaml
+
+device: cuda
+
+sweep:
+  seed: [0, 1, 2]
+
+model:
+  name: fno
+  width: 32
+  modes: 12
+  n_layers: 4
+  activation: relu
+  add_grid: true
+  activate_last: false
+  spectral_weight_init: uniform
+  data_normalization: unit_gaussian
+
+training:
+  batch_size: 20
+  scheduler: step
+  step_size: 100
+  gamma: 0.5
+  exact_epoch_count: true
+
+data:
+  resolution: 64
+  n_train: 1000
+  n_test: 200
+
+sweep_blocks:
+  - name: full_repaired
+
+  - name: historical_default
+    overrides:
+      model.width: 64
+      model.modes: 16
+      model.activation: gelu
+      model.add_grid: false
+      model.activate_last: true
+      model.spectral_weight_init: normal
+      model.data_normalization: none
+      training.batch_size: 32
+      training.scheduler: cosine
+
+  - name: revert_add_grid
+    overrides:
+      model.add_grid: false
+
+  - name: revert_last_activation
+    overrides:
+      model.activate_last: true
+
+  - name: revert_spectral_init
+    overrides:
+      model.spectral_weight_init: normal
+
+  - name: revert_normalization
+    overrides:
+      model.data_normalization: none
+
+  - name: revert_width
+    overrides:
+      model.width: 64
+
+  - name: revert_modes
+    overrides:
+      model.modes: 16
+
+  - name: revert_activation
+    overrides:
+      model.activation: gelu
+
+  - name: revert_batch_size
+    overrides:
+      training.batch_size: 32
+
+  - name: revert_scheduler
+    overrides:
+      training.scheduler: cosine

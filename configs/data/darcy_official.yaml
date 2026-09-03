@@ -1,0 +1,19 @@
+# ICLR 2021 FNO Darcy benchmark (Li et al.).
+# Official first-party archive: https://drive.google.com/file/d/1Z1uxG9R8AdAGJprG5STcphysjm56_0Jf
+pde: darcy_official
+seed: 0
+resolution: 85
+n_train: 1000
+n_test: 100
+official_root: data/official
+train_source_file: piececonst_r421_N1024_smooth1.mat
+train_source_sha256: c8b1fd73a8bae85aa48afeb1fabd01204a03debe8e208524b72f615e13d2f664
+test_source_file: piececonst_r421_N1024_smooth2.mat
+test_source_sha256: c6522cf6cb3a8c4818268b2b07464a85e55ecd7206a23b4b1ac435bfae2e3eb5
+source_resolution: 421
+downsample_factor: 5
+noise_std: 0.0
+noise_on_target: false
+noise_on_test: false
+subsample_factor: 1  # official loader already applies downsample_factor
+target_resolution: 0

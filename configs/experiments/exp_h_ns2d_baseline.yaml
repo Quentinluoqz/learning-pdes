@@ -1,0 +1,17 @@
+# Experiment H: Navier-Stokes 2D baseline comparison
+# Single-step vorticity forecasting from the first t_in snapshots to t_out.
+name: exp_h_ns2d_baseline
+description: "Navier-Stokes 2D vorticity benchmark across model families"
+
+inherits:
+  data: data/ns2d.yaml
+  training: training/base.yaml
+
+sweep:
+  model.name: [fno, deeponet, unet]
+  seed: [0, 1, 2]
+
+data:
+  resolution: 64
+  n_train: 1000
+  n_test: 200

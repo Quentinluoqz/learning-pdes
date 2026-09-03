@@ -1,0 +1,10 @@
+# FNO architecture-family hyperparameters.
+# Resolved at build time:
+#   burgers_1d -> fno1d
+#   darcy_2d   -> fno2d
+name: fno
+width: 64
+modes: 16
+n_layers: 4
+activation: gelu
+dropout: 0.0

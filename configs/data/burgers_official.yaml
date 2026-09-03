@@ -1,0 +1,20 @@
+# ICLR 2021 FNO Burgers benchmark (Li et al.).
+# Official first-party archive: https://drive.google.com/file/d/16a8od4vidbiNR3WtaBPCSZ0T3moxjhYe
+pde: burgers_official
+seed: 0
+resolution: 1024
+n_train: 1000
+n_test: 100
+official_root: data/official
+source_file: burgers_data_R10.mat
+source_sha256: d1a0456776255a4bd841dbc18951d3f468266d945d96e24ae531a12f18bb5a1a
+source_resolution: 8192
+downsample_factor: 8
+viscosity: 0.1
+T: 1.0
+ic_type: grf_625_neg_laplacian_plus_25I_inv2
+noise_std: 0.0
+noise_on_target: false
+noise_on_test: false
+subsample_factor: 1  # official loader already applies downsample_factor
+target_resolution: 0

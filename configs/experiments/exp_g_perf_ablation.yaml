@@ -1,0 +1,20 @@
+# Experiment G: AMP / torch.compile performance ablation
+# Quantify training throughput changes for a heavier Darcy/FNO workload.
+name: exp_g_perf
+description: "AMP bf16 and torch.compile throughput ablation"
+seed: 42
+
+inherits:
+  data: data/darcy_2d.yaml
+  training: training/base.yaml
+
+data:
+  pde: darcy_2d
+  resolution: 128
+
+model:
+  name: fno
+
+sweep:
+  training.amp: [false, true]
+  training.compile: [false, true]

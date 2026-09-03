@@ -1,0 +1,10 @@
+# DeepONet model hyperparameters
+name: deeponet
+width: 128
+branch_width: 128
+trunk_width: 128
+branch_layers: 4
+trunk_layers: 4
+n_layers: 4
+activation: gelu
+dropout: 0.0

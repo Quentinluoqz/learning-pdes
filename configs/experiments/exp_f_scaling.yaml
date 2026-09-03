@@ -1,0 +1,32 @@
+# Experiment F: controlled single-node DDP strong-scaling protocol.
+# Launches set seed, world size, per-GPU batch, and run tag explicitly through
+# scripts/slurm/train_ddp.sbatch.  The complete g1/g2/g4 matrix must run on one
+# homogeneous GPU partition for every point in the scaling matrix.
+name: exp_f_scaling
+description: "Darcy FNO strong-scaling protocol with fixed global batch"
+
+inherits:
+  data: data/darcy_2d.yaml
+  training: training/base.yaml
+
+data:
+  pde: darcy_2d
+  resolution: 256
+  n_train: 1000
+  n_test: 200
+
+model:
+  name: fno
+  width: 64
+  modes: 16
+  n_layers: 4
+
+training:
+  epochs: 100
+  batch_size: 32
+  expected_world_size: 1
+  global_batch_size: 32
+  run_tag: g1
+  compile: false
+
+sweep: {}

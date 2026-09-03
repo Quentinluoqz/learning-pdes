@@ -1,0 +1,33 @@
+# FNO hyperparameters from the archived ICLR implementation at commit
+# de514f2adc0de483f99253d9c6630e1fb6e653f1:
+# https://github.com/neuraloperator/neuraloperator/tree/de514f2adc0de483f99253d9c6630e1fb6e653f1
+# The original zongyi-li repository now redirects to neuraloperator/neuraloperator.
+name: fno
+width: 32
+modes: 12
+n_layers: 4
+activation: relu
+dropout: 0.0
+add_grid: true
+activate_last: false
+spectral_weight_init: uniform
+data_normalization: none
+
+# The paper uses a wider 1-D model than its 2-D Darcy model.  Resolution in
+# src.config.load_config selects these values while keeping the official
+# alignment plus controlled synthetic comparison within the nine-job budget.
+width_by_pde:
+  burgers_official: 64
+  burgers_1d: 64
+  darcy_official: 32
+  darcy_2d: 32
+modes_by_pde:
+  burgers_official: 16
+  burgers_1d: 16
+  darcy_official: 12
+  darcy_2d: 12
+normalization_by_pde:
+  burgers_official: none
+  burgers_1d: none
+  darcy_official: unit_gaussian
+  darcy_2d: unit_gaussian

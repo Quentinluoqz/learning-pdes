@@ -1,0 +1,12 @@
+study: asha_fno_darcy
+base_config: configs/experiments/exp_a_baseline.yaml
+fixed: {data.pde: darcy_2d, model.name: fno, seed: 0}
+space:
+  model.width:    {type: choice, values: [16, 32, 48, 64, 96, 128]}
+  model.modes:    {type: choice, values: [8, 12, 16, 20, 24]}
+  model.n_layers: {type: choice, values: [2, 3, 4, 5]}
+  training.lr:    {type: loguniform, low: 1e-4, high: 1e-2}
+rungs: {epochs: [25, 100, 400], eta: 4}
+n_initial: 64
+metric: {name: relative_l2, mode: min}
+budget_gpu_hours: 30

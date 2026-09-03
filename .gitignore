@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg
+
+# Generated data and experiment artifacts
+/data/
+/results/
+/slurm_logs/
+*.out
+*.err
+*.pt
+*.pth
+*.ckpt
+
+# Local state
+agent_state.sqlite
+agent_state.sqlite-*
+agent.log
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/

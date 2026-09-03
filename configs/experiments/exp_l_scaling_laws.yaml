@@ -1,0 +1,98 @@
+# T6 empirical FNO scaling laws on the official ICLR 2021 Darcy benchmark.
+#
+# The model-scale axis is a conditional width -> modes table, not a Cartesian
+# product.  Approximate trainable parameter counts for the four-layer FNO2d are:
+#
+#   width:       8       16       32        64         128
+#   modes:       4        5        6         7           8
+#   params:   9.8k    54.7k   303.6k     1.63M       8.47M
+#
+# Together with n_train={100,300,1000} and seed={0,1,2}, the five conditional
+# blocks expand to exactly 45 logical runs.  Run estimate_scaling_laws_budget.py
+# before freezing the campaign.  The guarded estimate must be <=8 GPU hours;
+# if it is not, delete the complete width128_modes8 block before planning so the
+# budget decision is declared before any outcomes are observed.
+name: exp_l_scaling_laws
+description: "Empirical model/data scaling laws for FNO on official Darcy"
+
+inherits:
+  data: data/darcy_official.yaml
+  model: models/fno_paper.yaml
+  training: training/base.yaml
+
+device: cuda
+
+# Common data-size axis and replication axis.  model.width is the second
+# scientific axis and is supplied by the conditional blocks below.
+sweep:
+  data.n_train: [100, 300, 1000]
+  seed: [0, 1, 2]
+
+sweep_blocks:
+  - name: width8_modes4
+    sweep:
+      model.width: [8]
+    overrides:
+      model.modes: 4
+  - name: width16_modes5
+    sweep:
+      model.width: [16]
+    overrides:
+      model.modes: 5
+  - name: width32_modes6
+    sweep:
+      model.width: [32]
+    overrides:
+      model.modes: 6
+  - name: width64_modes7
+    sweep:
+      model.width: [64]
+    overrides:
+      model.modes: 7
+  - name: width128_modes8
+    sweep:
+      model.width: [128]
+    overrides:
+      model.modes: 8
+
+data:
+  pde: darcy_official
+  seed: 20260710
+  resolution: 85
+  n_test: 100
+  official_root: data/official
+  train_source_file: piececonst_r421_N1024_smooth1.mat
+  train_source_sha256: c8b1fd73a8bae85aa48afeb1fabd01204a03debe8e208524b72f615e13d2f664
+  test_source_file: piececonst_r421_N1024_smooth2.mat
+  test_source_sha256: c6522cf6cb3a8c4818268b2b07464a85e55ecd7206a23b4b1ac435bfae2e3eb5
+  source_resolution: 421
+  downsample_factor: 5
+  noise_std: 0.0
+  noise_on_target: false
+  noise_on_test: false
+  subsample_factor: 1
+  target_resolution: 0
+
+model:
+  name: fno
+  n_layers: 4
+  activation: relu
+  dropout: 0.0
+  add_grid: true
+  activate_last: false
+  spectral_weight_init: uniform
+  data_normalization: unit_gaussian
+
+training:
+  epochs: 500
+  exact_epoch_count: true
+  batch_size: 20
+  lr: 0.001
+  scheduler: step
+  step_size: 100
+  gamma: 0.5
+  weight_decay: 0.0001
+  grad_clip: 0.0
+  log_every: 10
+  checkpoint_every: 0
+  resume: auto

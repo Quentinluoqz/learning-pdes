@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.21"
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked --python "${{ matrix.python-version }}" --extra dev
+      - name: Static checks
+        run: |
+          uv run --locked ruff format --check .
+          uv run --locked ruff check .
+      - name: Build wheel
+        run: uv build --wheel --out-dir /tmp/learning-pdes-wheel
+      - name: Tests
+        run: uv run --locked pytest -q

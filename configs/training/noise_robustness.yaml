@@ -1,0 +1,5 @@
+# Training overrides for noise-robustness experiments
+# Slightly more regularisation to handle noisy data
+epochs: 500
+batch_size: 32
+weight_decay: 0.0005

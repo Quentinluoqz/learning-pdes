@@ -1,0 +1,21 @@
+# F-FNO regular-grid recipe, structurally pinned to the authors' ICLR 2023
+# repository at commit 82d1689e02c95f7656a7eaa1d88d0ab407b2483d:
+# experiments/torus_li/markov/24_layers/config.yaml.
+# IMPORTANT: Tran et al. did not publish a Darcy experiment/configuration.
+# These are therefore the paper's closest 2-D regular-grid defaults, not a
+# fabricated "F-FNO Darcy paper value".  T5 evaluates this recipe on Darcy.
+name: ffno
+width: 64
+modes: 16
+n_layers: 24
+activation: relu
+dropout: 0.0
+input_dropout: 0.0
+add_grid: true
+ff_factor: 4
+ff_layers: 2
+share_weight: true
+ff_weight_norm: true
+layer_norm: false
+spectral_gain: 0.1
+data_normalization: unit_gaussian

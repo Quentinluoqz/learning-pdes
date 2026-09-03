@@ -1,0 +1,19 @@
+# Experiment A: Baseline accuracy comparison
+# Train all model families on Burgers 1D and Darcy 2D at fixed resolution.
+# Report relative L2, MSE, MAE, max error, training time, inference time, params.
+name: exp_a_baseline
+description: "Baseline accuracy comparison across PDEs"
+
+inherits:
+  data: data/burgers_1d.yaml
+  training: training/base.yaml
+
+sweep:
+  data.pde: [burgers_1d, darcy_2d]
+  model.name: [fno, deeponet, unet]
+  seed: [0, 1, 2]
+
+data:
+  resolution: 64
+  n_train: 1000
+  n_test: 200

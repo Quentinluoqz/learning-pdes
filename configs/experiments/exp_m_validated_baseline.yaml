@@ -1,0 +1,72 @@
+# Validation-clean successor to the historical exp_a baseline.
+#
+# The historical res64 Darcy FNO used the generic model defaults and collapsed
+# at relative L2 ~= 0.547 across all three seeds.  The two FNO blocks below
+# keep the same canonical data size/resolution while applying the published
+# architecture/optimizer semantics already validated by exp_j: coordinates,
+# no activation after the final spectral block, uniform spectral
+# initialization, StepLR, and per-grid unit-Gaussian normalization for Darcy.
+name: exp_m_validated_baseline
+description: "Validation-selected baseline with repaired per-PDE FNO protocol"
+
+inherits:
+  data: data/burgers_1d.yaml
+  training: training/validated.yaml
+
+sweep:
+  seed: [0, 1, 2]
+
+# UNION of four blocks: 3 + 3 + 6 + 6 = 18 runs.
+sweep_blocks:
+  - name: fno_burgers_paper
+    overrides:
+      data.pde: burgers_1d
+      model.name: fno
+      model.width: 64
+      model.modes: 16
+      model.n_layers: 4
+      model.activation: relu
+      model.add_grid: true
+      model.activate_last: false
+      model.spectral_weight_init: uniform
+      model.data_normalization: none
+      training.batch_size: 20
+      training.scheduler: step
+      training.step_size: 100
+      training.gamma: 0.5
+      training.exact_epoch_count: true
+
+  - name: fno_darcy_paper
+    overrides:
+      data.pde: darcy_2d
+      model.name: fno
+      model.width: 32
+      model.modes: 12
+      model.n_layers: 4
+      model.activation: relu
+      model.add_grid: true
+      model.activate_last: false
+      model.spectral_weight_init: uniform
+      model.data_normalization: unit_gaussian
+      training.batch_size: 20
+      training.scheduler: step
+      training.step_size: 100
+      training.gamma: 0.5
+      training.exact_epoch_count: true
+
+  - name: deeponet_default
+    sweep:
+      data.pde: [burgers_1d, darcy_2d]
+    overrides:
+      model.name: deeponet
+
+  - name: unet_default
+    sweep:
+      data.pde: [burgers_1d, darcy_2d]
+    overrides:
+      model.name: unet
+
+data:
+  resolution: 64
+  n_train: 1000
+  n_test: 200

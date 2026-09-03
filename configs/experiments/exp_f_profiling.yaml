@@ -1,0 +1,15 @@
+# Experiment F: Inference speed profiling
+# Measure wall-clock time and memory at multiple resolutions.
+name: exp_f_profiling
+description: "Inference speed and memory benchmarks"
+
+inherits:
+  data: data/burgers_1d.yaml
+  training: training/base.yaml
+
+sweep:
+  data.pde: [burgers_1d, darcy_2d]
+  model.name: [fno, deeponet, unet]
+
+data:
+  resolution: 64

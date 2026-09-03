@@ -1,0 +1,28 @@
+# Two-minute local acceptance fixture for the ASHA promotion path.
+name: asha_mini_burgers_cpu
+description: "CPU mini run for ASHA warm-start acceptance"
+device: cpu
+
+inherits:
+  data: data/burgers_1d.yaml
+  training: training/base.yaml
+
+data:
+  seed: 999
+  resolution: 16
+  n_train: 8
+  n_test: 4
+
+model:
+  name: fno1d
+  width: 4
+  modes: 4
+  n_layers: 1
+
+training:
+  epochs: 2
+  batch_size: 4
+  scheduler: none
+  weight_decay: 0.0
+  log_every: 100
+  resume: auto

@@ -1,0 +1,19 @@
+# Experiment D: Distribution shift
+# Train on one distribution, test on another (different IC smoothness / permeability contrast).
+name: exp_d_distribution_shift
+description: "Robustness to input distribution shift"
+
+inherits:
+  data: data/burgers_1d.yaml
+  training: training/base.yaml
+
+sweep:
+  data.pde: [burgers_1d, darcy_2d]
+  model.name: [fno, deeponet, unet]
+
+data:
+  resolution: 64
+  n_train: 1000
+  n_test: 200
+  # Train on fourier_sum, test on different ic_type (set via --override at eval)
+  ic_type: fourier_sum

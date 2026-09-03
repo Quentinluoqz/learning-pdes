@@ -1,0 +1,20 @@
+# Experiment I: Resolution ladder for training-cost scaling and zero-shot super-resolution.
+# The main campaign always keeps all three seeds.  Budget pressure may defer
+# lower-priority experiments, never collapse the res-512 repetitions.
+name: exp_i_resolution_scaling
+description: "Darcy resolution ladder: training cost scaling and FNO zero-shot super-resolution"
+
+inherits:
+  data: data/darcy_2d.yaml
+  training: training/base.yaml
+
+sweep:
+  data.resolution: [64, 128, 256, 512]
+  model.name: [fno, unet]
+  seed: [0, 1, 2]
+
+data:
+  pde: darcy_2d
+  n_train: 1000
+  n_test: 200
+  target_resolution: 0

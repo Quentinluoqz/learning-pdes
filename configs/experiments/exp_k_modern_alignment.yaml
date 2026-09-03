@@ -1,0 +1,53 @@
+# T5 official-Darcy alignment for the two modern architectures.
+name: exp_k_modern_alignment
+description: "F-FNO and Transolver on the integrity-checked T4 Darcy split"
+
+inherits:
+  data: data/darcy_official.yaml
+  training: training/base.yaml
+
+device: cuda
+
+sweep:
+  model.name: [ffno, transolver]
+  seed: [0, 1, 2]
+
+data:
+  n_train: 1000
+  n_test: 100  # retain the T4 comparison split (Transolver code used 200)
+  noise_std: 0.0
+  noise_on_test: false
+
+model:
+  # Per-family maps are resolved after the sweep's model.name override.
+  width_by_model: {ffno: 64, transolver: 128}
+  modes_by_model: {ffno: 16}
+  n_layers_by_model: {ffno: 24, transolver: 8}
+  activation_by_model: {ffno: relu, transolver: gelu}
+  normalization_by_model: {ffno: unit_gaussian, transolver: unit_gaussian}
+  add_grid: true
+  ff_factor: 4
+  ff_layers: 2
+  share_weight: true
+  ff_weight_norm: true
+  spectral_gain: 0.1
+  n_heads: 8
+  slice_num: 64
+  mlp_ratio: 1
+  ref: 8
+  unified_pos: true
+  attention_kernel: 3
+  dropout: 0.0
+
+training:
+  exact_epoch_count: true
+  epochs_by_model: {ffno: 500, transolver: 500}
+  batch_size_by_model: {ffno: 20, transolver: 4}
+  lr_by_model: {ffno: 0.001, transolver: 0.001}
+  scheduler_by_model: {ffno: cosine, transolver: onecycle}
+  optimizer_by_model: {ffno: adamw, transolver: adamw}
+  weight_decay_by_model: {ffno: 0.0001, transolver: 0.00001}
+  grad_clip_by_model: {ffno: 0.0, transolver: 0.1}
+  derivative_loss_weight_by_model: {ffno: 0.0, transolver: 0.1}
+  log_every: 10
+  resume: auto

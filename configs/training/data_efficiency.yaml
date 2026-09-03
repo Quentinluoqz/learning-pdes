@@ -1,0 +1,5 @@
+# Training overrides for data-efficiency experiments
+# Uses fewer epochs since smaller datasets converge faster
+epochs: 300
+batch_size: 32
+scheduler: cosine

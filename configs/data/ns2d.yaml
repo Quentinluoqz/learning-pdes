@@ -1,0 +1,15 @@
+# Navier-Stokes 2D vorticity data generation parameters
+pde: navier_stokes_2d
+seed: 20260710  # fixed canonical split; top-level seed remains training randomness
+resolution: 64
+n_train: 1000
+n_test: 200
+viscosity: 0.001
+t_in: 10
+t_out: 20
+record_dt: 1.0
+noise_std: 0.0
+noise_on_target: false
+noise_on_test: false
+subsample_factor: 1
+target_resolution: 0    # 0 = disabled

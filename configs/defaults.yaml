@@ -1,0 +1,5 @@
+# Global defaults for all experiments
+seed: 42
+device: cuda          # cuda | cpu | mps
+data_dir: data/generated
+results_dir: results

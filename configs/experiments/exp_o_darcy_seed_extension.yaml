@@ -1,0 +1,43 @@
+# Planned seed extension for the close Darcy FNO/U-Net comparison.
+#
+# Seeds 0-2 belong to the validated baseline. These seven new seeds
+# per model extend the same frozen protocol to n=10 without rerunning or
+# silently replacing the original evidence.
+name: exp_o_darcy_seed_extension
+description: "Additional Darcy FNO and U-Net seeds for ranking uncertainty"
+
+inherits:
+  data: data/darcy_2d.yaml
+  training: training/validated.yaml
+
+device: cuda
+
+sweep:
+  seed: [3, 4, 5, 6, 7, 8, 9]
+
+data:
+  resolution: 64
+  n_train: 1000
+  n_test: 200
+
+sweep_blocks:
+  - name: fno_darcy_repaired
+    overrides:
+      model.name: fno
+      model.width: 32
+      model.modes: 12
+      model.n_layers: 4
+      model.activation: relu
+      model.add_grid: true
+      model.activate_last: false
+      model.spectral_weight_init: uniform
+      model.data_normalization: unit_gaussian
+      training.batch_size: 20
+      training.scheduler: step
+      training.step_size: 100
+      training.gamma: 0.5
+      training.exact_epoch_count: true
+
+  - name: unet_default
+    overrides:
+      model.name: unet

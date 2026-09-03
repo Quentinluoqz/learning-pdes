@@ -1,0 +1,18 @@
+# Experiment B: Data efficiency curves
+# Train on progressively smaller subsets: 5%, 10%, 25%, 50%, 100%
+name: exp_b_data_efficiency
+description: "Error vs. training set size"
+
+inherits:
+  data: data/burgers_1d.yaml
+  training: training/data_efficiency.yaml
+
+sweep:
+  data.pde: [burgers_1d, darcy_2d]
+  data.n_train: [50, 100, 250, 500, 1000]
+  model.name: [fno, deeponet, unet]
+  seed: [0, 1, 2]
+
+data:
+  resolution: 64
+  n_test: 200

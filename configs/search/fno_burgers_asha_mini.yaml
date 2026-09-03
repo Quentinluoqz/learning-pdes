@@ -1,0 +1,19 @@
+# Acceptance command:
+# python scripts/generate_data.py --config configs/experiments/exp_asha_mini_cpu.yaml
+# python -m agent asha --search configs/search/fno_burgers_asha_mini.yaml --local
+study: asha_mini_burgers_cpu
+base_config: configs/experiments/exp_asha_mini_cpu.yaml
+fixed:
+  data.pde: burgers_1d
+  model.name: fno1d
+  device: cpu
+  seed: 0
+space:
+  model.width: {type: choice, values: [4, 6, 8, 10]}
+  model.modes: {type: choice, values: [4]}
+  model.n_layers: {type: choice, values: [1]}
+  training.lr: {type: loguniform, low: 1e-4, high: 1e-3}
+rungs: {epochs: [1, 2], eta: 2}
+n_initial: 4
+metric: {name: relative_l2, mode: min}
+budget_gpu_hours: 1

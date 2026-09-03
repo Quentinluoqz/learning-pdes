@@ -1,0 +1,65 @@
+# Experiment J: reproduce the published FNO Darcy/Burgers protocols.
+name: exp_j_official_alignment
+description: "FNO literature alignment on the official ICLR 2021 benchmark files"
+
+inherits:
+  data: data/darcy_official.yaml
+  model: models/fno_paper.yaml
+  training: training/base.yaml
+
+device: cuda
+
+sweep:
+  # The third axis point is the controlled synthetic-vs-official Darcy
+  # diagnosis requested by T4; 3 PDE variants x 3 seeds = 9 GPU jobs.
+  data.pde: [darcy_official, burgers_official, darcy_2d]
+  model.name: [fno]
+  seed: [0, 1, 2]
+
+# Both file families coexist in the resolved config; the selected loader reads
+# only its own fields.  Per-PDE maps resolve the two published grids without a
+# cross-product over incompatible resolution/downsampling settings.
+data:
+  # Keep the controlled synthetic arm on the repository's canonical Darcy
+  # split. Official MAT splits are immutable and do not consume this seed.
+  seed: 20260710
+  n_train: 1000
+  n_test: 100
+  official_root: data/official
+  source_file: burgers_data_R10.mat
+  source_sha256: d1a0456776255a4bd841dbc18951d3f468266d945d96e24ae531a12f18bb5a1a
+  train_source_file: piececonst_r421_N1024_smooth1.mat
+  train_source_sha256: c8b1fd73a8bae85aa48afeb1fabd01204a03debe8e208524b72f615e13d2f664
+  test_source_file: piececonst_r421_N1024_smooth2.mat
+  test_source_sha256: c6522cf6cb3a8c4818268b2b07464a85e55ecd7206a23b4b1ac435bfae2e3eb5
+  resolution_by_pde:
+    darcy_official: 85
+    burgers_official: 1024
+    darcy_2d: 85
+  source_resolution_by_pde:
+    darcy_official: 421
+    burgers_official: 8192
+  downsample_factor_by_pde:
+    darcy_official: 5
+    burgers_official: 8
+  viscosity: 0.1
+  T: 1.0
+  ic_type: grf_625_neg_laplacian_plus_25I_inv2
+  correlation_length: 0.1
+  contrast: 10.0
+  subsample_factor: 1
+  target_resolution: 0
+
+training:
+  epochs: 500
+  exact_epoch_count: true
+  batch_size: 20
+  lr: 0.001
+  scheduler: step
+  step_size: 100
+  gamma: 0.5
+  weight_decay: 0.0001
+  grad_clip: 0.0
+  log_every: 10
+  checkpoint_every: 0
+  resume: auto

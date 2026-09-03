@@ -1,0 +1,19 @@
+# Experiment C: Resolution generalization
+# Train on coarse grid, test on finer grids without retraining.
+name: exp_c_resolution
+description: "Coarse-to-fine resolution generalization"
+
+inherits:
+  data: data/burgers_1d.yaml
+  training: training/base.yaml
+
+sweep:
+  data.pde: [burgers_1d, darcy_2d]
+  data.resolution: [32, 64]
+  model.name: [fno, deeponet, unet]
+  seed: [0, 1, 2]
+
+data:
+  n_train: 1000
+  n_test: 200
+  target_resolution: 0   # evaluated at multiple resolutions by the script
