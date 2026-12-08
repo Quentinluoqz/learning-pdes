@@ -4,6 +4,12 @@ A reproducible toolkit for learning solution operators of parametric partial
 differential equations. It provides config-driven training, evaluation, and
 experiment orchestration for Burgers 1D, Darcy 2D, and Navier–Stokes 2D.
 
+> **Status: archived.** This toolkit is no longer maintained. It was the basis
+> for a follow-up study, [darcy-regularity](https://github.com/Quentinluoqz/darcy-regularity),
+> which shows that the FNO–U-Net ranking on Darcy flow reverses as the
+> permeability becomes rougher. That repository has its own compact,
+> self-contained code, per-field results and paper.
+
 ## Highlights
 
 - Neural operators and baselines: FNO, factorized FNO, DeepONet, U-Net, and
